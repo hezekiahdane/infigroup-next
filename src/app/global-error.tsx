@@ -1,18 +1,11 @@
 'use client';
 
-import { useEffect } from 'react';
-import { captureError } from '@/lib/monitoring/sentry';
-
 interface GlobalErrorProps {
   error: Error & { digest?: string };
   reset: () => void;
 }
 
 export default function GlobalError({ error, reset }: GlobalErrorProps) {
-  useEffect(() => {
-    captureError(error);
-  }, [error]);
-
   return (
     <html lang="en">
       <body className="flex min-h-screen flex-col items-center justify-center gap-4 px-4 text-center font-sans">
