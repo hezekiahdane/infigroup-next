@@ -18,10 +18,10 @@ export interface SitemapPage {
 export const siteConfig = {
   name: env.NEXT_PUBLIC_SITE_NAME,
   description:
-    'Built on the base system — fast, accessible, and production-ready.',
+    'InfiGroup — A group of innovative technology companies building digital products.',
   url: env.NEXT_PUBLIC_SITE_URL,
   ogImage: '/og-image.png',
-  locales: ['en', 'jp'] as const,
+  locales: ['en'] as const,
   defaultLocale: 'en' as const,
   navLinks: [
     { label: 'Home', href: '/' },

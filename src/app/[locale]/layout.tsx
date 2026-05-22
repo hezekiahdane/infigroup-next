@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
-import { Analytics, SpeedInsights } from '@/lib/monitoring';
+import { Analytics, GoogleAnalytics, SpeedInsights } from '@/lib/monitoring';
 import '@/app/globals.css';
 
 import { JsonLd } from '@/components/common/JsonLd';
@@ -121,6 +121,9 @@ export default async function LocaleLayout({
         </NextIntlClientProvider>
         <Analytics />
         <SpeedInsights />
+        {env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
+          <GoogleAnalytics gaId={env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
+        )}
       </body>
     </html>
   );

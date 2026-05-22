@@ -248,6 +248,24 @@ Examples of what to add here:
 
 <!-- PROJECT OVERRIDES START -->
 
+## Project: InfiGroup Redesign
+
+- **Project:** InfiGroup corporate website — migrating from WordPress to Vercel
+- **Domain:** infigroup.co (target)
+- **Stack overrides:** English only (no jp locale), Neon DB instead of Supabase, Google Analytics 4
+- **Modules active:** core, database (Neon), email (Resend), monitoring (Vercel Analytics + GA4)
+- **Modules removed:** auth (Supabase), Sentry
+
+### Neon DB Notes
+- Use pooled connection string for `DATABASE_URL` (Neon's connection pooler)
+- Use direct connection string for `DATABASE_URL_DIRECT` (for migrations)
+- Both strings from Neon dashboard → Connection Details
+
+### Google Analytics
+- Set `NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX` in Vercel env vars
+- Component: `src/components/common/GoogleAnalytics.tsx`
+- Loaded conditionally in `src/app/[locale]/layout.tsx` — no GA in dev unless var is set
+
 <!-- PROJECT OVERRIDES END -->
 
 <!-- code-review-graph MCP tools -->
